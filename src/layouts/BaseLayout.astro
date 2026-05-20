@@ -1,20 +1,23 @@
 ---
 import '../styles/global.css';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+import Navbar from '../components/shared/Navbar';
+import Footer from '../components/shared/Footer';
+import FloatingLanguageSwitcher from '../components/shared/FloatingLanguageSwitcher';
+import BackgroundGradient from '../components/shared/BackgroundGradient';
+import BottomBlur from '../components/shared/BottomBlur';
+import ScrollToTop from '../components/shared/ScrollToTop';
+import ThemeProvider from '../components/shared/ThemeProvider';
 
 interface Props {
   title: string;
   description?: string;
   ogImage?: string;
-  currentPath?: string;
 }
 
 const {
   title,
   description = 'Notes de terrain — code, carnets, entre.',
   ogImage,
-  currentPath = '',
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -26,6 +29,7 @@ const pageTitle = title === 'Accueil' ? 'Josué Rocha — Blog' : `${title} — 
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#6900FF" />
 
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
@@ -43,13 +47,9 @@ const pageTitle = title === 'Accueil' ? 'Josué Rocha — Blog' : `${title} — 
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,300;1,9..144,400&family=Rubik:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Self-hosted fonts (preload for fast LCP) -->
+    <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/rubik-latin.woff2" as="font" type="font/woff2" crossorigin />
 
     <!-- Favicons -->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -58,32 +58,35 @@ const pageTitle = title === 'Accueil' ? 'Josué Rocha — Blog' : `${title} — 
     <!-- RSS -->
     <link rel="alternate" type="application/rss+xml" title="Josué Rocha — Blog" href="/feed.xml" />
 
-    <!-- Dark mode anti-flash -->
+    <!-- Dark mode anti-flash (must run before first paint) -->
     <script is:inline>
-      (function () {
-        const stored = localStorage.getItem('theme');
-        if (stored) {
-          document.documentElement.setAttribute('data-theme', stored);
-        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          document.documentElement.setAttribute('data-theme', 'dark');
+      (function() {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
         }
       })();
     </script>
   </head>
   <body>
-    <div id="bg-gradient" aria-hidden="true"></div>
-    <div id="bg-gradient-dark" aria-hidden="true"></div>
+    <BackgroundGradient client:load />
 
-    <a href="#main-content" class="skip-link">Aller au contenu</a>
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100000] focus:px-4 focus:py-2 focus:bg-orange focus:text-white focus:rounded">Aller au contenu</a>
 
     <div class="app">
-      <Header currentPath={currentPath} />
+      <Navbar client:load />
+      <div class="w-full h-12 bg-lime dark:bg-lime/40 opacity-60 dark:opacity-30 blur-2xl pointer-events-none"></div>
       <main id="main-content" class="main-content">
         <div class="page-col">
           <slot />
         </div>
       </main>
-      <Footer />
+      <Footer client:load />
     </div>
+
+    <ThemeProvider client:load />
+    <FloatingLanguageSwitcher client:load />
+    <ScrollToTop client:load />
+    <BottomBlur client:load />
   </body>
 </html>

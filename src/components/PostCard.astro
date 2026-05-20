@@ -18,13 +18,28 @@ const dateDisplay = date.toLocaleDateString('fr-FR', {
 });
 ---
 
-<a href={href} class="article-item">
-  <div class="article-item-main">
-    <CategoryLabel category={category} />
-    <h2 class="article-item-title">{title}</h2>
-    <p class="article-item-excerpt">{excerpt}</p>
+<a
+  href={href}
+  class="flex flex-col justify-between gap-4 p-6 rounded-2xl
+    bg-gradient-to-br from-lime/20 via-orange/10 to-violet/5
+    dark:from-lime/10 dark:via-orange/5 dark:to-violet/10
+    backdrop-blur-md border border-lime/30 dark:border-lime/20 shadow-card
+    hover:shadow-card-hover hover:scale-[1.01]
+    transition-all duration-300 ease-[cubic-bezier(0.83,0,0.17,1)]
+    text-inherit no-underline"
+>
+  <div class="flex flex-col gap-2">
+    <div class="flex items-center justify-between gap-4">
+      <CategoryLabel category={category} />
+      <time class="text-xs text-violet/40 dark:text-beige/40 whitespace-nowrap" datetime={date.toISOString()}>
+        {dateDisplay}
+      </time>
+    </div>
+    <h2 class="text-lg font-display font-semibold italic leading-snug text-violet dark:text-beige">
+      {title}
+    </h2>
+    <p class="text-sm text-violet/70 dark:text-beige/70 leading-relaxed">
+      {excerpt}
+    </p>
   </div>
-  <time class="article-item-date" datetime={date.toISOString()}>
-    {dateDisplay}
-  </time>
 </a>

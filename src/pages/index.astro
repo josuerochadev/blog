@@ -1,26 +1,27 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PostCard from '../components/PostCard.astro';
+import LetterRippleEffect from '../components/shared/LetterRippleEffect';
+import CategoryFilter from '../components/shared/CategoryFilter';
 
 const posts = (await getCollection('posts', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const serializedPosts = posts.map((post) => ({
+  title: post.data.title,
+  date: post.data.date.toISOString(),
+  category: post.data.category,
+  excerpt: post.data.excerpt,
+  href: `/posts/${post.id}`,
+}));
 ---
 
-<BaseLayout title="Accueil" currentPath="/">
+<BaseLayout title="Accueil">
   <div class="home-intro">
-    <h1>Notes de terrain.</h1>
-    <p>Code &middot; Carnets &middot; Entre — en français, parfois en anglais ou en portugais.</p>
+    <h1>
+      <LetterRippleEffect client:load text="Notes de terrain." />
+    </h1>
+    <p>Un carnet. Pas de ligne, pas de cadence.</p>
   </div>
-  <div class="article-list">
-    {posts.map((post) => (
-      <PostCard
-        title={post.data.title}
-        date={post.data.date}
-        category={post.data.category}
-        excerpt={post.data.excerpt}
-        href={`/posts/${post.id}`}
-      />
-    ))}
-  </div>
+  <CategoryFilter client:load posts={serializedPosts} />
 </BaseLayout>

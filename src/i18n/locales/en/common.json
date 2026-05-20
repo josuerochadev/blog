@@ -1,0 +1,27 @@
+{
+  "navigation": {
+    "home": "Home",
+    "work": "Work",
+    "about": "About",
+    "contact": "Contact",
+    "blog": "Blog"
+  },
+  "buttons": {
+    "resume": "Resume",
+    "github": "Github",
+    "linkedin": "LinkedIn",
+    "moreDetails": "More details",
+    "backToTop": "Back to top",
+    "backToHome": "Back to home"
+  },
+  "footer": {
+    "craftedWith": "Crafted with love and TypeScript.",
+    "allRights": "All rights reserved.",
+    "legalNotice": "Legal notice",
+    "privacy": "Privacy policy"
+  },
+  "theme": {
+    "switchToDark": "Switch to dark mode",
+    "switchToLight": "Switch to light mode"
+  }
+}

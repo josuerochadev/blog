@@ -1,0 +1,207 @@
+/*
+ * Portfolio Design System Bridge for Tailwind 4
+ * Maps portfolio Tailwind 3 class names to Tailwind 4 @theme tokens
+ * so shared React components (navbar, footer, etc.) work identically.
+ */
+
+@theme {
+  /* === COLORS === */
+  --color-beige: #F5F0E8;
+  --color-lime: #B5FF00;
+  --color-orange: #FF7A00;
+  --color-orange-dark: #E06800;
+  --color-violet: #6900FF;
+  --color-violet-dark: #5500CC;
+  --color-dark-bg: #0F0A1A;
+  --color-dark-surface: #1A1230;
+
+  /* Surface tokens (D02) */
+  --color-surface-citron-fg: #5500CC;
+  --color-surface-citron-muted: rgba(85, 0, 204, 0.60);
+  --color-surface-citron-border: rgba(85, 0, 204, 0.15);
+  --color-surface-nuit-fg: #F5F0E8;
+  --color-surface-nuit-muted: rgba(245, 240, 232, 0.55);
+  --color-surface-nuit-border: rgba(181, 255, 0, 0.22);
+
+  /* === SHADOWS === */
+  --shadow-glow-lime: 0 4px 18px -2px rgba(181, 255, 0, 0.35);
+  --shadow-glow-lime-lg: 0 8px 30px -3px rgba(181, 255, 0, 0.5);
+  --shadow-glow-orange: 0 4px 18px -2px rgba(255, 122, 0, 0.4);
+  --shadow-glow-orange-lg: 0 8px 30px -3px rgba(255, 122, 0, 0.55);
+  --shadow-glow-violet: 0 4px 18px -2px rgba(105, 0, 255, 0.35);
+  --shadow-glow-violet-lg: 0 8px 30px -3px rgba(105, 0, 255, 0.5);
+  --shadow-card: 0 8px 32px rgba(105, 0, 255, 0.15), 0 2px 8px rgba(105, 0, 255, 0.06);
+  --shadow-card-hover: 0 16px 48px rgba(105, 0, 255, 0.22), 0 4px 12px rgba(105, 0, 255, 0.10);
+  --shadow-cta: 0 4px 24px rgba(255, 122, 0, 0.35), 0 1px 4px rgba(255, 122, 0, 0.20);
+  --shadow-lime-glow: 0 0 40px rgba(181, 255, 0, 0.30);
+
+  /* === FONTS === */
+  --font-sans: 'Rubik', 'Rubik-fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Fraunces', 'Fraunces-fallback', Georgia, 'Times New Roman', serif;
+  --font-display: 'Fraunces', 'Fraunces-fallback', Georgia, 'Times New Roman', serif;
+}
+
+/* === DARK MODE (class-based) === */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* === FONT FACE DECLARATIONS === */
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/fraunces-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/fraunces-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Rubik';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/rubik-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Rubik';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/rubik-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Font fallbacks */
+@font-face {
+  font-family: 'Fraunces-fallback';
+  src: local('Georgia');
+  ascent-override: 85%;
+  descent-override: 20%;
+  line-gap-override: 10%;
+  size-adjust: 107%;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Rubik-fallback';
+  src: local('Helvetica Neue'), local('Arial');
+  ascent-override: 92%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+  size-adjust: 95%;
+  font-display: block;
+}
+
+/* === GLOBAL BODY STYLES === */
+body {
+  font-family: var(--font-sans);
+  color: var(--color-violet);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.dark body {
+  color: var(--color-beige);
+  background-color: var(--color-dark-bg);
+}
+
+/* === DS FONT VARIATION PRESETS === */
+:root {
+  --fv-editorial: "opsz" 144, "SOFT" 0, "WONK" 0;
+  --fv-playful: "opsz" 72, "SOFT" 100, "WONK" 1;
+  --fv-ghost: "opsz" 144, "SOFT" 0, "WONK" 0;
+}
+
+.hover-playful {
+  font-variation-settings: var(--fv-editorial);
+  transition: font-variation-settings 0.3s ease;
+}
+.hover-playful:hover {
+  font-variation-settings: var(--fv-playful);
+}
+
+/* === BUTTONS (shared style) === */
+.button {
+  @apply px-8 py-3 rounded-full font-bold inline-flex items-center transition-all duration-300;
+  @apply bg-gradient-to-br from-lime/20 via-orange/10 to-violet/5;
+  @apply backdrop-blur-md border border-lime/30 text-violet;
+  @apply hover:bg-lime hover:text-orange font-sans uppercase tracking-wider text-sm;
+}
+.dark .button {
+  @apply from-lime/10 via-orange/5 to-violet/10;
+  @apply border-lime/20 text-beige;
+  @apply hover:bg-lime/20 hover:text-lime;
+}
+.button:active {
+  transform: scale(0.95);
+  transition: transform 0.15s ease;
+}
+
+/* === FOCUS VISUAL === */
+:focus-visible {
+  outline: 2px solid #C56200;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.dark :focus-visible {
+  outline-color: #FF7A00;
+}
+
+/* === GRAIN TEXTURE === */
+.grain { position: relative; }
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.80' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.grain-citron::after { opacity: 0.07; }
+.grain > * { position: relative; z-index: 1; }
+
+/* === ANIMATIONS === */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-gradient-move {
+    animation: none !important;
+  }
+}
+
+@keyframes gradient-move {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-gradient-move {
+  animation: gradient-move 25s ease-in-out infinite;
+}
+
+/* Display font */
+.font-display {
+  font-family: var(--font-display);
+  font-synthesis: none;
+  letter-spacing: -0.02em;
+}
+
+h1, .font-display {
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 0, "WONK" 0;
+  text-rendering: geometricPrecision;
+}

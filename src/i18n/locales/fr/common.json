@@ -1,0 +1,27 @@
+{
+  "navigation": {
+    "home": "Accueil",
+    "work": "Projets",
+    "about": "À propos",
+    "contact": "Contact",
+    "blog": "Blog"
+  },
+  "buttons": {
+    "resume": "CV",
+    "github": "Github",
+    "linkedin": "LinkedIn",
+    "moreDetails": "Plus de détails",
+    "backToTop": "Retour en haut",
+    "backToHome": "Retour à l'accueil"
+  },
+  "footer": {
+    "craftedWith": "Conçu avec amour et TypeScript.",
+    "allRights": "Tous droits réservés.",
+    "legalNotice": "Mentions légales",
+    "privacy": "Politique de confidentialité"
+  },
+  "theme": {
+    "switchToDark": "Passer en mode sombre",
+    "switchToLight": "Passer en mode clair"
+  }
+}
