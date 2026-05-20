@@ -5,10 +5,12 @@ const posts = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/posts' }),
   schema: z.object({
     title: z.string(),
-    description: z.string(),
-    pubDate: z.coerce.date(),
-    tags: z.array(z.string()).optional(),
+    date: z.coerce.date(),
+    category: z.enum(['code', 'carnets', 'entre']),
+    excerpt: z.string(),
+    lang: z.enum(['fr', 'en', 'pt']).default('fr'),
     draft: z.boolean().optional().default(false),
+    tags: z.array(z.string()).optional(),
   }),
 });
 
