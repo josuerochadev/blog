@@ -1,0 +1,42 @@
+---
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '' } = Astro.props;
+
+const navLinks = [
+  { href: '/code', label: 'Code' },
+  { href: '/carnets', label: 'Carnets' },
+  { href: '/entre', label: 'Entre' },
+  { href: '/about', label: 'About' },
+];
+---
+
+<header class="site-header">
+  <a href="/" class="site-name">
+    <span
+      class="site-logo"
+      aria-hidden="true"
+      style="display:inline-block;width:20px;height:20px;background-color:currentColor;mask-image:url(/smile.svg);mask-size:contain;mask-repeat:no-repeat;-webkit-mask-image:url(/smile.svg);-webkit-mask-size:contain;-webkit-mask-repeat:no-repeat;flex-shrink:0;opacity:0.85;"
+    ></span>
+    <span>Josué Rocha</span>
+  </a>
+  <nav class="site-nav" aria-label="Navigation principale">
+    {navLinks.map((link) => (
+      <a
+        href={link.href}
+        class={`nav-link${currentPath === link.href ? ' active' : ''}`}
+        aria-current={currentPath === link.href ? 'page' : undefined}
+      >
+        {link.label}
+      </a>
+    ))}
+    <div class="header-sep" aria-hidden="true"></div>
+    <LanguageSwitcher />
+    <ThemeToggle />
+  </nav>
+</header>
