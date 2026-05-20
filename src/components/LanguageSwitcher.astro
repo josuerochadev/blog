@@ -1,0 +1,38 @@
+---
+interface Props {
+  currentLang?: string;
+}
+
+const { currentLang = 'fr' } = Astro.props;
+
+const languages = [
+  { code: 'fr', label: 'FR' },
+  { code: 'en', label: 'EN' },
+  { code: 'pt', label: 'PT' },
+];
+---
+
+<div class="lang-switch">
+  {languages.map((lang, i) => (
+    <>
+      {i > 0 && <span class="lang-dot" aria-hidden="true">&middot;</span>}
+      {lang.code === currentLang ? (
+        <span
+          class="lang-btn active"
+          aria-current="true"
+        >
+          {lang.label}
+        </span>
+      ) : (
+        <span
+          class="lang-btn"
+          aria-disabled="true"
+          title="Bientôt disponible"
+          style="opacity: 0.4; cursor: default;"
+        >
+          {lang.label}
+        </span>
+      )}
+    </>
+  ))}
+</div>

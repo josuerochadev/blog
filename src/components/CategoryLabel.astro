@@ -1,0 +1,21 @@
+---
+interface Props {
+  category: 'code' | 'carnets' | 'entre';
+}
+
+const { category } = Astro.props;
+
+const classMap = {
+  code: 'cat-code',
+  carnets: 'cat-carnets',
+  entre: 'cat-entre',
+} as const;
+
+const labelMap = {
+  code: 'Code',
+  carnets: 'Carnets',
+  entre: 'Entre',
+} as const;
+---
+
+<span class={`cat-label ${classMap[category]}`}>{labelMap[category]}</span>

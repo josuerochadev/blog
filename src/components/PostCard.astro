@@ -1,0 +1,30 @@
+---
+interface Props {
+  title: string;
+  date: Date;
+  category: 'code' | 'carnets' | 'entre';
+  excerpt: string;
+  href: string;
+}
+
+import CategoryLabel from './CategoryLabel.astro';
+
+const { title, date, category, excerpt, href } = Astro.props;
+
+const dateDisplay = date.toLocaleDateString('fr-FR', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<a href={href} class="article-item">
+  <div class="article-item-main">
+    <CategoryLabel category={category} />
+    <h2 class="article-item-title">{title}</h2>
+    <p class="article-item-excerpt">{excerpt}</p>
+  </div>
+  <time class="article-item-date" datetime={date.toISOString()}>
+    {dateDisplay}
+  </time>
+</a>
