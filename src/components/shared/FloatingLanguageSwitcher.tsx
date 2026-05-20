@@ -3,7 +3,6 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { motion, AnimatePresence } from "framer-motion";
 import { SUPPORTED_LANGUAGES, type SupportedLanguage } from "../../i18n";
-import { TRANSITIONS } from "../../constants";
 
 const FloatingLanguageSwitcher: React.FC = () => {
   const { i18n } = useTranslation();
@@ -23,14 +22,15 @@ const FloatingLanguageSwitcher: React.FC = () => {
         className={`
           fixed top-6 right-6 z-[99999] transform-gpu
           flex items-center gap-2 px-4 py-2 sm:px-6 sm:py-3 rounded-full
-          bg-gradient-to-br from-lime/20 via-orange/10 to-violet/5
-          dark:from-lime/10 dark:via-orange/5 dark:to-violet/10
-          backdrop-blur-md border border-lime/30 dark:border-lime/20 text-violet dark:text-beige
-          hover:bg-lime hover:text-orange dark:hover:bg-lime/20 dark:hover:text-lime
+          bg-white/80 dark:bg-[#1A1A1A]/80
+          backdrop-blur-md border border-[#DDD6CA] dark:border-[#2A2A2A]
+          text-[#1A1A1A] dark:text-[#E8E8E8]
+          hover:text-[#6900FF] dark:hover:text-[#9B78E8]
+          hover:border-[#6900FF]/30 dark:hover:border-[#9B78E8]/30
           font-sans font-bold text-xs sm:text-sm uppercase tracking-wider
-          ${TRANSITIONS.DEFAULT} shadow-card hover:shadow-card-hover
-          active:scale-95 transition-transform duration-150
-          focus:outline-none focus:ring-2 focus:ring-orange focus:ring-offset-2
+          transition-all duration-200 shadow-sm
+          active:scale-95
+          focus:outline-none focus:ring-2 focus:ring-[#6900FF] focus:ring-offset-2
         `}
         aria-label={`Current language: ${currentLanguage.name}. Click to change language`}
         aria-expanded={isOpen}
@@ -50,10 +50,9 @@ const FloatingLanguageSwitcher: React.FC = () => {
             transition={{ duration: 0.15, ease: "easeOut" }}
             className={`
               fixed top-20 right-6 z-[99998]
-              w-32 sm:w-36 rounded-2xl shadow-card-hover
-              bg-gradient-to-br from-lime/20 via-orange/10 to-violet/5
-              dark:from-lime/10 dark:via-orange/5 dark:to-violet/10
-              backdrop-blur-md border border-lime/30 dark:border-lime/20
+              w-32 sm:w-36 rounded-xl shadow-md
+              bg-white/90 dark:bg-[#1A1A1A]/90
+              backdrop-blur-md border border-[#DDD6CA] dark:border-[#2A2A2A]
             `}
             role="listbox"
             aria-label="Language options"
@@ -67,10 +66,13 @@ const FloatingLanguageSwitcher: React.FC = () => {
                   onClick={() => handleLanguageChange(language.code)}
                   className={`
                     w-full px-3 py-3 sm:px-4 text-left flex items-center gap-2 sm:gap-3
-                    text-violet dark:text-beige hover:bg-lime hover:text-orange dark:hover:bg-lime/20 dark:hover:text-lime ${TRANSITIONS.DEFAULT}
-                    ${isSelected ? 'bg-orange/10 font-bold' : 'font-medium'}
-                    focus:outline-none focus:bg-orange/20 text-xs sm:text-sm
-                    first:rounded-t-xl last:rounded-b-xl active:scale-95 transition-transform duration-150
+                    text-[#1A1A1A] dark:text-[#E8E8E8]
+                    hover:text-[#6900FF] dark:hover:text-[#9B78E8]
+                    hover:bg-black/5 dark:hover:bg-white/5
+                    transition-all duration-200
+                    ${isSelected ? 'font-bold' : 'font-medium'}
+                    focus:outline-none focus:bg-black/5 dark:focus:bg-white/5 text-xs sm:text-sm
+                    first:rounded-t-xl last:rounded-b-xl active:scale-95
                   `}
                   role="option"
                   aria-selected={isSelected}
@@ -79,7 +81,7 @@ const FloatingLanguageSwitcher: React.FC = () => {
                     <div className="font-sans uppercase tracking-widest font-bold text-xs sm:text-sm">
                       {language.code}
                     </div>
-                    <div className="text-xs opacity-70 font-normal hidden sm:block">
+                    <div className="text-xs opacity-50 font-normal hidden sm:block">
                       {language.name}
                     </div>
                   </div>
@@ -87,7 +89,7 @@ const FloatingLanguageSwitcher: React.FC = () => {
                     <motion.div
                       initial={{ scale: 0 }}
                       animate={{ scale: 1 }}
-                      className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-orange"
+                      className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#6900FF] dark:bg-[#9B78E8]"
                       aria-hidden="true"
                     />
                   )}

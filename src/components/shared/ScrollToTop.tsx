@@ -27,14 +27,15 @@ export default function ScrollToTop() {
 			aria-label={t('buttons.backToTop')}
 			className={`fixed bottom-6 right-6 z-[9999] transform-gpu flex items-center gap-2
         px-4 py-2 sm:px-6 sm:py-3 rounded-full font-bold
-        bg-gradient-to-br from-lime/20 via-orange/10 to-violet/5
-        dark:from-lime/10 dark:via-orange/5 dark:to-violet/10
-        backdrop-blur-md border border-lime/30 dark:border-lime/20 text-violet dark:text-beige
-        hover:bg-lime hover:text-orange dark:hover:bg-lime/20 dark:hover:text-lime
+        bg-white/80 dark:bg-[#1A1A1A]/80
+        backdrop-blur-md border border-[#DDD6CA] dark:border-[#2A2A2A]
+        text-[#1A1A1A] dark:text-[#E8E8E8]
+        hover:text-[#6900FF] dark:hover:text-[#9B78E8]
+        hover:border-[#6900FF]/30 dark:hover:border-[#9B78E8]/30
         font-sans uppercase tracking-wider text-sm
-        transition-all duration-300 ease-in-out
-        focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-orange
-        active:scale-95
+        transition-all duration-200
+        focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-[#6900FF]
+        active:scale-95 shadow-sm
         ${visible ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"}`}
 		>
 			<SmileIcon className="w-6 h-6 sm:w-10 sm:h-10" />

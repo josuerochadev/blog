@@ -3,7 +3,6 @@ import '../styles/global.css';
 import Navbar from '../components/shared/Navbar';
 import Footer from '../components/shared/Footer';
 import FloatingLanguageSwitcher from '../components/shared/FloatingLanguageSwitcher';
-import BackgroundGradient from '../components/shared/BackgroundGradient';
 import BottomBlur from '../components/shared/BottomBlur';
 import ScrollToTop from '../components/shared/ScrollToTop';
 import ThemeProvider from '../components/shared/ThemeProvider';
@@ -69,13 +68,10 @@ const pageTitle = title === 'Accueil' ? 'Josué Rocha — Blog' : `${title} — 
     </script>
   </head>
   <body>
-    <BackgroundGradient client:load />
-
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100000] focus:px-4 focus:py-2 focus:bg-orange focus:text-white focus:rounded">Aller au contenu</a>
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100000] focus:px-4 focus:py-2 focus:bg-[#6900FF] focus:text-white focus:rounded">Aller au contenu</a>
 
     <div class="app">
       <Navbar client:load />
-      <div class="w-full h-12 bg-lime dark:bg-lime/40 opacity-60 dark:opacity-30 blur-2xl pointer-events-none"></div>
       <main id="main-content" class="main-content">
         <div class="page-col">
           <slot />

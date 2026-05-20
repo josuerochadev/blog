@@ -24,16 +24,16 @@
   --color-surface-nuit-border: rgba(181, 255, 0, 0.22);
 
   /* === SHADOWS === */
-  --shadow-glow-lime: 0 4px 18px -2px rgba(181, 255, 0, 0.35);
-  --shadow-glow-lime-lg: 0 8px 30px -3px rgba(181, 255, 0, 0.5);
-  --shadow-glow-orange: 0 4px 18px -2px rgba(255, 122, 0, 0.4);
-  --shadow-glow-orange-lg: 0 8px 30px -3px rgba(255, 122, 0, 0.55);
-  --shadow-glow-violet: 0 4px 18px -2px rgba(105, 0, 255, 0.35);
-  --shadow-glow-violet-lg: 0 8px 30px -3px rgba(105, 0, 255, 0.5);
-  --shadow-card: 0 8px 32px rgba(105, 0, 255, 0.15), 0 2px 8px rgba(105, 0, 255, 0.06);
-  --shadow-card-hover: 0 16px 48px rgba(105, 0, 255, 0.22), 0 4px 12px rgba(105, 0, 255, 0.10);
-  --shadow-cta: 0 4px 24px rgba(255, 122, 0, 0.35), 0 1px 4px rgba(255, 122, 0, 0.20);
-  --shadow-lime-glow: 0 0 40px rgba(181, 255, 0, 0.30);
+  --shadow-glow-lime: 0 4px 18px -2px rgba(0, 0, 0, 0.08);
+  --shadow-glow-lime-lg: 0 8px 30px -3px rgba(0, 0, 0, 0.12);
+  --shadow-glow-orange: 0 4px 18px -2px rgba(0, 0, 0, 0.08);
+  --shadow-glow-orange-lg: 0 8px 30px -3px rgba(0, 0, 0, 0.12);
+  --shadow-glow-violet: 0 4px 18px -2px rgba(0, 0, 0, 0.08);
+  --shadow-glow-violet-lg: 0 8px 30px -3px rgba(0, 0, 0, 0.12);
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-card-hover: 0 4px 16px rgba(0, 0, 0, 0.10);
+  --shadow-cta: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-lime-glow: none;
 
   /* === FONTS === */
   --font-sans: 'Rubik', 'Rubik-fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -101,7 +101,7 @@
 /* === GLOBAL BODY STYLES === */
 body {
   font-family: var(--font-sans);
-  color: var(--color-violet);
+  color: #1A1A1A;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -110,8 +110,8 @@ body {
 }
 
 .dark body {
-  color: var(--color-beige);
-  background-color: var(--color-dark-bg);
+  color: #E8E8E8;
+  background-color: #111111;
 }
 
 /* === DS FONT VARIATION PRESETS === */
@@ -131,15 +131,14 @@ body {
 
 /* === BUTTONS (shared style) === */
 .button {
-  @apply px-8 py-3 rounded-full font-bold inline-flex items-center transition-all duration-300;
-  @apply bg-gradient-to-br from-lime/20 via-orange/10 to-violet/5;
-  @apply backdrop-blur-md border border-lime/30 text-violet;
-  @apply hover:bg-lime hover:text-orange font-sans uppercase tracking-wider text-sm;
+  @apply px-8 py-3 rounded-full font-bold inline-flex items-center transition-all duration-200;
+  @apply bg-white/80 backdrop-blur-md border border-[#DDD6CA];
+  @apply text-[#1A1A1A] hover:text-[#6900FF] hover:border-[#6900FF]/30;
+  @apply font-sans uppercase tracking-wider text-sm;
 }
 .dark .button {
-  @apply from-lime/10 via-orange/5 to-violet/10;
-  @apply border-lime/20 text-beige;
-  @apply hover:bg-lime/20 hover:text-lime;
+  @apply bg-[#1A1A1A]/80 border-[#2A2A2A];
+  @apply text-[#E8E8E8] hover:text-[#9B78E8] hover:border-[#9B78E8]/30;
 }
 .button:active {
   transform: scale(0.95);
@@ -148,12 +147,12 @@ body {
 
 /* === FOCUS VISUAL === */
 :focus-visible {
-  outline: 2px solid #C56200;
+  outline: 2px solid #6900FF;
   outline-offset: 2px;
   border-radius: 4px;
 }
 .dark :focus-visible {
-  outline-color: #FF7A00;
+  outline-color: #9B78E8;
 }
 
 /* === GRAIN TEXTURE === */

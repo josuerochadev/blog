@@ -21,24 +21,24 @@ const dateDisplay = date.toLocaleDateString('fr-FR', {
 <a
   href={href}
   class="flex flex-col justify-between gap-4 p-6 rounded-2xl
-    bg-gradient-to-br from-lime/20 via-orange/10 to-violet/5
-    dark:from-lime/10 dark:via-orange/5 dark:to-violet/10
-    backdrop-blur-md border border-lime/30 dark:border-lime/20 shadow-card
-    hover:shadow-card-hover hover:scale-[1.01]
-    transition-all duration-300 ease-[cubic-bezier(0.83,0,0.17,1)]
+    bg-white/60 dark:bg-[#1A1A1A]/60
+    border border-[#DDD6CA] dark:border-[#2A2A2A]
+    shadow-sm hover:shadow-md
+    hover:border-[#888888] dark:hover:border-[#4A4A4A]
+    transition-all duration-200
     text-inherit no-underline"
 >
   <div class="flex flex-col gap-2">
     <div class="flex items-center justify-between gap-4">
       <CategoryLabel category={category} />
-      <time class="text-xs text-violet/40 dark:text-beige/40 whitespace-nowrap" datetime={date.toISOString()}>
+      <time class="text-xs text-[#B0B0B0] dark:text-[#4A4A4A] whitespace-nowrap" datetime={date.toISOString()}>
         {dateDisplay}
       </time>
     </div>
-    <h2 class="text-lg font-display font-semibold italic leading-snug text-violet dark:text-beige">
+    <h2 class="text-lg font-display font-semibold leading-snug text-[#1A1A1A] dark:text-[#E8E8E8]">
       {title}
     </h2>
-    <p class="text-sm text-violet/70 dark:text-beige/70 leading-relaxed">
+    <p class="text-sm text-[#3D3D3D] dark:text-[#B0B0B0] leading-relaxed">
       {excerpt}
     </p>
   </div>

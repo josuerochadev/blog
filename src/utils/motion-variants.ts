@@ -1,11 +1,9 @@
 export const navLinkHover = {
 	initial: {
 		scale: 1,
-		color: "#6900FF",
 	},
 	hover: {
 		scale: 1.15,
-		color: "#FFA500",
 		transition: {
 			duration: 0.3,
 			ease: "easeOut",
