@@ -625,3 +625,22 @@ hr {
   font-style: italic; margin-bottom: 8px; font-optical-sizing: auto;
 }
 .home-intro p { font-size: 14px; color: var(--fg-dim); line-height: 1.6; }
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--sp-4);
+  z-index: 100;
+  padding: var(--sp-2) var(--sp-4);
+  background: var(--bg);
+  color: var(--accent);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  text-decoration: underline;
+  border-radius: var(--radius);
+}
+
+.skip-link:focus {
+  top: var(--sp-2);
+}
