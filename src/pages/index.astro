@@ -4,18 +4,133 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import LetterRippleEffect from '../components/shared/LetterRippleEffect';
 import CategoryFilter from '../components/shared/CategoryFilter';
 
-const posts = (await getCollection('posts', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const comingSoon = import.meta.env.PUBLIC_COMING_SOON === 'true';
 
-const serializedPosts = posts.map((post) => ({
-  title: post.data.title,
-  date: post.data.date.toISOString(),
-  category: post.data.category,
-  excerpt: post.data.excerpt,
-  href: `/posts/${post.id}`,
-}));
+let serializedPosts: any[] = [];
+if (!comingSoon) {
+  const posts = (await getCollection('posts', ({ data }) => !data.draft))
+    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+  serializedPosts = posts.map((post) => ({
+    title: post.data.title,
+    date: post.data.date.toISOString(),
+    category: post.data.category,
+    excerpt: post.data.excerpt,
+    href: `/posts/${post.id}`,
+  }));
+}
+
+const portfolioUrl = 'https://josuerocha.dev';
 ---
 
+{comingSoon ? (
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1A1A1A" />
+    <title>Josué Rocha — Blog (bientôt)</title>
+    <meta name="description" content="Notes de terrain — code, carnets, entre. Bientôt disponible." />
+    <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/rubik-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <style>
+      @font-face {
+        font-family: 'Fraunces';
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: swap;
+        src: url('/fonts/fraunces-latin.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Rubik';
+        font-style: normal;
+        font-weight: 400 700;
+        font-display: swap;
+        src: url('/fonts/rubik-latin.woff2') format('woff2');
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #F5F0E8;
+        color: #1A1A1A;
+        font-family: 'Rubik', system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .coming-soon {
+        text-align: center;
+        padding: 2rem;
+        max-width: 480px;
+      }
+      .coming-soon h1 {
+        font-family: 'Fraunces', Georgia, serif;
+        font-size: clamp(2.5rem, 8vw, 4.5rem);
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        margin: 0 0 1rem;
+        font-optical-sizing: auto;
+        font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0;
+      }
+      .subtitle {
+        font-size: 1rem;
+        color: #888888;
+        line-height: 1.6;
+        margin: 0 0 2.5rem;
+      }
+      .rule {
+        width: 48px;
+        height: 1px;
+        background: #DDD6CA;
+        margin: 0 auto 2.5rem;
+      }
+      .portfolio-link {
+        font-size: 0.875rem;
+        color: #888888;
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .portfolio-link span {
+        color: #6900FF;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        text-decoration-color: rgba(105, 0, 255, 0.3);
+        transition: text-decoration-color 0.2s;
+      }
+      .portfolio-link:hover span {
+        text-decoration-color: #6900FF;
+      }
+      @media (prefers-color-scheme: dark) {
+        body { background: #111111; color: #E8E8E8; }
+        .subtitle { color: #777777; }
+        .rule { background: #2A2A2A; }
+        .portfolio-link { color: #777777; }
+        .portfolio-link span {
+          color: #9B78E8;
+          text-decoration-color: rgba(155, 120, 232, 0.3);
+        }
+        .portfolio-link:hover span {
+          text-decoration-color: #9B78E8;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="coming-soon">
+      <h1>Notes de terrain.</h1>
+      <p class="subtitle">Un carnet. Pas de ligne, pas de cadence.<br />Bientôt disponible.</p>
+      <div class="rule"></div>
+      <a href={portfolioUrl} class="portfolio-link">
+        En attendant, visitez <span>josuerocha.dev</span>
+      </a>
+    </div>
+  </body>
+</html>
+) : (
 <BaseLayout title="Accueil">
   <div class="home-intro">
     <h1>
@@ -25,3 +140,4 @@ const serializedPosts = posts.map((post) => ({
   </div>
   <CategoryFilter client:load posts={serializedPosts} />
 </BaseLayout>
+)}
